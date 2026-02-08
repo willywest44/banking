@@ -11,6 +11,7 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
   const accounts = await getAccounts({ 
     userId: loggedIn.$id 
   })
+  console.log({loggedIn})
 
   if(!accounts) return;
   
@@ -36,7 +37,7 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
             totalCurrentBalance={accounts?.totalCurrentBalance}
           />
         </header>
-
+           RECENT TRANSACTIONS
         <RecentTransactions 
           accounts={accountsData}
           transactions={account?.transactions}

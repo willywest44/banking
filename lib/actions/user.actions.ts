@@ -55,17 +55,19 @@ export const signIn = async ({ email, password }: signInProps) => {
 export const signUp = async ({ password, ...userData }: SignUpParams) => {
   const { email, firstName, lastName } = userData;
   
+  
   let newUserAccount;
 
   try {
     const { account, database } = await createAdminClient();
-
+     console.log({account, database})
     newUserAccount = await account.create(
       ID.unique(), 
       email, 
       password, 
       `${firstName} ${lastName}`
     );
+console.log({newUserAccount})
 
     if(!newUserAccount) throw new Error('Error creating user')
 
@@ -73,10 +75,12 @@ export const signUp = async ({ password, ...userData }: SignUpParams) => {
       ...userData,
       type: 'personal'
     })
+    console.log({dwollaCustomerUrl})
 
     if(!dwollaCustomerUrl) throw new Error('Error creating Dwolla customer')
 
     const dwollaCustomerId = extractCustomerIdFromUrl(dwollaCustomerUrl);
+    console.log({dwollaCustomerId})
 
     const newUser = await database.createDocument(
       DATABASE_ID!,
@@ -89,9 +93,9 @@ export const signUp = async ({ password, ...userData }: SignUpParams) => {
         dwollaCustomerUrl
       }
     )
-
+console.log({newUser})
     const session = await account.createEmailPasswordSession(email, password);
-
+console.log({session})
     cookies().set("appwrite-session", session.secret, {
       path: "/",
       httpOnly: true,
